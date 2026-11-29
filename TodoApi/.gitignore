@@ -1,0 +1,11 @@
+﻿# .NET
+bin/
+obj/
+.vs/
+
+# סודות
+.env
+
+# React
+node_modules/
+build/
