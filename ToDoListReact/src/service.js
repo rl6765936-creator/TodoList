@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // 1. כתובת ברירת מחדל לכל הקריאות
-axios.defaults.baseURL = 'http://localhost:5156'; // ← להחליף בפורט של ה־API
+axios.defaults.baseURL = process.env.REACT_APP_API_URL; // הכתובת מגיעה ממשתנה סביבה
 
 // 2. Interceptor לתפיסת שגיאות ב־Response
 axios.interceptors.response.use(

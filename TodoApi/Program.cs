@@ -69,6 +69,10 @@ app.UseSwaggerUI();
 // ===== 3. Routes =====
 
 
+// נקודת קצה ראשית לבדיקה שהשרת עלה
+app.MapGet("/", () => "Server is running");
+
+
 // 3.א שליפת כל המשימות
 app.MapGet("/items", async (ToDoDbContext db) =>
     await db.Items.ToListAsync());
