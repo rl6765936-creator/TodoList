@@ -28,12 +28,13 @@ var builder = WebApplication.CreateBuilder(args);
 
 // 1.א הזרקת ה־DbContext
 var password = Environment.GetEnvironmentVariable("DB_PASSWORD");
-var connectionString = new MySqlConnectionStringBuilder(
+var csb = new MySqlConnectionStringBuilder(
       builder.Configuration.GetConnectionString("ToDoDB")
-        ?? throw new InvalidOperationException("Connection string 'ToDoDB' not found."))
-{
-    Password = password
-}.ConnectionString;
+        ?? throw new InvalidOperationException("Connection string 'ToDoDB' not found."));
+// דורסים את הסיסמה רק אם המשתנה DB_PASSWORD באמת הוגדר (לוקלית מקובץ .env)
+if (!string.IsNullOrEmpty(password))
+    csb.Password = password;
+var connectionString = csb.ConnectionString;
 builder.Services.AddDbContext<ToDoDbContext>(options =>
     options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString)));
 
